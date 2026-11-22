@@ -1,11 +1,6 @@
 /* =============================================
    PORTFOLIO — Craig Nigel De Leon
-   Design: High-Fidelity Dark Mode (Figma)
-   Background : #0e110d
-   Accent     : #e5dd7d
-   Border     : #374151
-   Font       : Atkinson Hyperlegible Mono
-   Hero Name  : Impact
+   100% Figma Dark Mode Precision
    ============================================= */
 
 /* --- RESET & BASE --- */
@@ -25,6 +20,7 @@ body {
   color: #e5dd7d;
   display: flex;
   min-height: 100vh;
+  overflow-x: hidden;
 }
 
 a {
@@ -33,7 +29,7 @@ a {
 }
 
 /* =============================================
-   SIDEBAR
+   SIDEBAR (Figma: width 232px, border-right #374151)
    ============================================= */
 .sidebar {
   position: fixed;
@@ -45,8 +41,8 @@ a {
   border-right: 1px solid #374151;
   display: flex;
   flex-direction: column;
+  padding: 32px 16px;
   gap: 32px;
-  padding: 32px 10px;
   z-index: 100;
 }
 
@@ -54,35 +50,44 @@ a {
   font-size: 16px;
   font-weight: 400;
   color: #e5dd7d;
-  padding: 0 12px;
-  letter-spacing: 0.05em;
+  padding: 0 10px;
+  letter-spacing: 0.02em;
 }
 
 .navigation {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  padding: 0 10px;
 }
 
+/* Identical sizing, font, and hover animation across all navigation items */
 .nav-item {
   display: flex;
   align-items: center;
-  padding: 12px;
+  padding: 12px 14px;
   border-radius: 8px;
   font-size: 14px;
   font-weight: 400;
   color: #e5dd7d;
-  transition: background-color 0.2s ease;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease, color 0.2s ease;
 }
 
-.nav-item:first-child {
-  font-size: 18px;
+.nav-item:hover {
+  background-color: rgba(229, 221, 125, 0.18);
+  color: #ffffff;
+  transform: translateX(4px);
 }
 
-.nav-item:hover,
 .nav-item.active {
-  background-color: rgba(229, 221, 125, 0.1);
+  background-color: rgba(229, 221, 125, 0.08);
+}
+
+.nav-item.active:hover {
+  background-color: rgba(229, 221, 125, 0.22);
+  color: #ffffff;
+  transform: translateX(4px);
 }
 
 /* =============================================
@@ -91,67 +96,53 @@ a {
 .main-content {
   margin-left: 232px;
   flex: 1;
+  min-width: 0;
+  background-color: #0e110d;
   display: flex;
   flex-direction: column;
 }
 
-/* =============================================
-   SHARED SECTION STYLES
-   ============================================= */
 .section {
   width: 100%;
   background-color: #0e110d;
-  border-bottom: 1px solid #374151;
-  padding: 52px 48px 48px;
   position: relative;
-  overflow: hidden;
+}
+
+.section-container {
+  max-width: 967px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 20px;
 }
 
 .section-title {
   font-size: 32px;
   font-weight: 400;
   color: #e5dd7d;
-  margin-bottom: 40px;
-  letter-spacing: 0.03em;
-}
-
-.view-all-link {
-  display: inline-block;
-  font-size: 15px;
-  font-weight: 700;
-  color: #e5dd7d;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  margin-top: 24px;
-  float: right;
-  transition: opacity 0.2s ease;
-}
-
-.view-all-link:hover {
-  opacity: 0.7;
+  letter-spacing: 0.02em;
 }
 
 /* =============================================
-   HERO SECTION
+   HOME / HERO SECTION (Compact Figma Architecture)
    ============================================= */
 .hero-section {
-  display: flex;
-  align-items: center;
-  min-height: 779px;
-  gap: 48px;
-  padding-top: 0;
   position: relative;
+  width: 1114px;
+  max-width: 100%;
+  height: 779px;
+  margin: 0 auto;
+  overflow: hidden;
 }
 
-/* Wavy SVG background */
+/* Wavy aurora vector from Figma (placed behind name) */
 .hero-bg {
   position: absolute;
-  top: -245px;
   left: -77px;
+  top: -245px;
   width: 1433px;
+  height: 839px;
   pointer-events: none;
-  z-index: 0;
-  opacity: 0.9;
+  z-index: 1;
 }
 
 .hero-bg img {
@@ -160,39 +151,33 @@ a {
   display: block;
 }
 
+/* User picture frame */
 .user-picture {
-  position: relative;
-  z-index: 1;
-  flex-shrink: 0;
-  width: 446px;
-  height: 544px;
+  position: absolute;
+  left: 20px;
+  top: 380px;
+  transform: translateY(-50%);
+  width: 400px;
+  height: 400px;
   display: flex;
   align-items: center;
   justify-content: center;
-  overflow: hidden;
+  z-index: 2;
 }
 
-.profile-img {
-  width: 355px;
-  height: 356px;
-  object-fit: cover;
-  border-radius: 50%;
-  display: block;
+.insert-picture-text {
+  font-size: 24px;
+  font-weight: 700;
+  color: #e5dd7d;
+  letter-spacing: 1.2px;
 }
 
-/* Placeholder shown when no image is set */
-.user-picture:not(:has(img[src])) .profile-img,
-.user-picture img[src="assets/images/profile.png"]:not([complete]) {
-  display: none;
-}
-
-.hero-text {
-  position: relative;
-  z-index: 1;
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  gap: 32px;
+/* Hero Title - precisely placed over the yellow aurora */
+.hero-name-container {
+  position: absolute;
+  left: 492px;
+  top: 161px;
+  z-index: 2;
 }
 
 .hero-name {
@@ -201,9 +186,18 @@ a {
   font-weight: 400;
   color: #0d1110;
   letter-spacing: 3.2px;
-  line-height: 1.1;
+  line-height: 1.05;
   text-shadow: 0px 4px 4px #0e110d;
-  -webkit-text-stroke: 1px #e5dd7d;
+  white-space: nowrap;
+}
+
+/* Hero About text */
+.hero-about-container {
+  position: absolute;
+  left: 498px;
+  top: 404px;
+  width: 551px;
+  z-index: 2;
 }
 
 .hero-bio {
@@ -211,9 +205,8 @@ a {
   font-size: 16px;
   font-weight: 400;
   color: #e5dd7d;
-  max-width: 546px;
   line-height: 1.6;
-  letter-spacing: 1.2px;
+  letter-spacing: 0.5px;
 }
 
 .hero-bio strong {
@@ -221,35 +214,48 @@ a {
 }
 
 /* =============================================
-   PROJECTS SECTION
+   PROJECTS SECTION (Figma: 967px x 691px)
    ============================================= */
+.projects-section {
+  padding: 40px 0 60px;
+  min-height: 691px;
+}
+
+.projects-section .section-title {
+  margin-bottom: 24px;
+}
+
 .projects-list {
   display: flex;
   flex-direction: column;
 }
 
 .project-item {
-  padding: 60px 13px;
+  position: relative;
+  height: 136px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  padding-top: 10px;
 }
 
 .project-header {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
-  margin-bottom: 16px;
+  width: 100%;
 }
 
 .project-title-group {
   display: flex;
   align-items: baseline;
-  gap: 12px;
+  gap: 10px;
 }
 
 .project-name {
   font-size: 24px;
   font-weight: 400;
   color: #e5dd7d;
-  letter-spacing: 0.03em;
 }
 
 .project-role {
@@ -268,15 +274,15 @@ a {
   font-size: 15px;
   font-weight: 400;
   color: #e5dd7d;
-  line-height: 1.6;
-  max-width: 925px;
+  margin-top: 36px;
   padding-left: 23px;
 }
 
 .project-divider {
-  margin-top: 20px;
+  position: absolute;
+  bottom: 0;
+  left: 0;
   width: 100%;
-  overflow: hidden;
 }
 
 .project-divider img {
@@ -284,122 +290,162 @@ a {
   display: block;
 }
 
-/* =============================================
-   STACKS SECTION
-   ============================================= */
-.stacks-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 17px;
-  padding: 12px 34px;
+.view-all-wrapper {
+  text-align: right;
+  margin-top: 24px;
 }
 
-.stack-badge {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border: 1px solid #374151;
-  border-radius: 7.5px;
-  padding: 8px 12px;
+.view-all-link {
   font-size: 15px;
   font-weight: 400;
   color: #e5dd7d;
-  min-width: 92px;
-  height: 36px;
-  white-space: nowrap;
-  transition: background-color 0.2s ease;
-  cursor: default;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
 }
 
-.stack-badge:hover {
-  background-color: rgba(229, 221, 125, 0.08);
+.view-all-link:hover {
+  opacity: 0.7;
 }
 
 /* =============================================
-   EXPERIENCE SECTION
+   STACKS SECTION (Figma: 967px x 242px)
    ============================================= */
+.stacks-section {
+  padding: 40px 0;
+  min-height: 242px;
+}
+
+.stacks-section .section-title {
+  margin-bottom: 24px;
+}
+
+.stacks-badges-box {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.stacks-row {
+  display: flex;
+  gap: 17px;
+  align-items: center;
+}
+
+.stack-badge {
+  width: 92px;
+  height: 36px;
+  border: 1px solid #374151;
+  border-radius: 7.5px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  font-weight: 400;
+  color: #e5dd7d;
+  flex-shrink: 0;
+}
+
+.stacks-view-all {
+  font-weight: 700;
+  margin-left: 12px;
+}
+
+/* =============================================
+   EXPERIENCE SECTION (Figma: 967px x 742px)
+   ============================================= */
+.experience-section {
+  padding: 40px 0;
+  min-height: 742px;
+}
+
+.experience-section .section-title {
+  margin-bottom: 28px;
+}
+
 .experience-cards {
   display: flex;
-  gap: 10px;
-  align-items: center;
-  flex-wrap: wrap;
+  gap: 18px;
+  justify-content: space-between;
 }
 
 .experience-card {
-  flex: 1;
-  min-width: 180px;
-  max-width: 198px;
+  width: 198px;
+  height: 449px;
   border: 1px solid #374151;
   border-radius: 15px;
-  overflow: hidden;
   background-color: #0e110d;
   display: flex;
   flex-direction: column;
-  gap: 23px;
-  height: 449px;
-}
-
-.exp-header {
-  height: 49px;
-  overflow: hidden;
-  position: relative;
   flex-shrink: 0;
+  padding: 16px 12px;
 }
 
 .exp-title {
   font-size: 40px;
   font-weight: 700;
   color: #e5dd7d;
-  position: absolute;
-  left: 9px;
-  top: 1px;
-  white-space: nowrap;
-}
-
-.exp-body {
-  background-color: #0e110d;
-  border-radius: 15px;
-  flex: 1;
-  overflow: hidden;
-  position: relative;
-  padding: 14px;
 }
 
 .exp-description {
-  font-size: 15px;
-  font-weight: 400;
+  font-size: 20px;
+  font-weight: 700;
   color: #e5dd7d;
-  line-height: 1.6;
+  margin-top: 24px;
+}
+
+.exp-view-all {
+  margin-top: 28px;
+}
+
+.exp-view-all .view-all-link {
+  font-size: 20px;
+  font-weight: 700;
 }
 
 /* =============================================
-   CERTIFICATIONS SECTION
+   CERTIFICATIONS SECTION (Figma: 967px x 388px)
    ============================================= */
+.certifications-section {
+  padding: 40px 0;
+  min-height: 388px;
+}
+
+.certifications-section .section-title {
+  margin-bottom: 30px;
+}
+
 .cert-cards {
   display: flex;
-  justify-content: space-between;
   gap: 24px;
-  flex-wrap: wrap;
+  justify-content: space-between;
 }
 
 .cert-card {
-  flex: 1;
-  min-width: 150px;
-  max-width: 185px;
+  width: 185px;
   height: 98px;
   border: 1px solid #374151;
   border-radius: 15px;
   background-color: #0e110d;
+  flex-shrink: 0;
 }
 
 /* =============================================
-   CONTACTS SECTION
+   CONTACTS SECTION (Figma: 1113px x 483px)
    ============================================= */
+.contacts-section {
+  padding: 40px 0 80px;
+  min-height: 483px;
+}
+
+.contacts-section .section-title {
+  margin-bottom: 24px;
+}
+
 .contacts-list {
   display: flex;
   flex-direction: column;
-  background-color: #0e110d;
-  padding: 15px 16px;
   gap: 10px;
 }
 
@@ -407,23 +453,17 @@ a {
   height: 65px;
   display: flex;
   align-items: center;
-  overflow: hidden;
-  border-bottom: 1px solid #374151;
-}
-
-.contact-item:last-child {
-  border-bottom: none;
 }
 
 .contact-item a {
   font-size: 40px;
   font-weight: 400;
   color: #e5dd7d;
-  letter-spacing: 0.03em;
+  letter-spacing: 0.02em;
   transition: opacity 0.2s ease;
 }
 
 .contact-item a:hover {
-  opacity: 0.6;
+  opacity: 0.65;
   text-decoration: underline;
 }
