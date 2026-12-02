@@ -87,19 +87,19 @@ a {
   transition: background-color 0.2s ease, transform 0.2s ease, color 0.2s ease;
 }
 
+/* Figma has no hover/active colors, so these stay inside its palette:
+   a tint of #e5dd7d behind the text, text colour unchanged. */
 .nav-item:hover {
-  background-color: rgba(229, 221, 125, 0.18);
-  color: #ffffff;
+  background-color: rgba(229, 221, 125, 0.12);
   transform: translateX(4px);
 }
 
 .nav-item.active {
-  background-color: rgba(229, 221, 125, 0.08);
+  background-color: rgba(229, 221, 125, 0.06);
 }
 
 .nav-item.active:hover {
-  background-color: rgba(229, 221, 125, 0.22);
-  color: #ffffff;
+  background-color: rgba(229, 221, 125, 0.12);
   transform: translateX(4px);
 }
 
@@ -124,13 +124,31 @@ a {
   position: relative;
 }
 
-/* One shared 967px frame. `left: 4px` reproduces Figma's +3px centre offset. */
+/* One shared 967px frame. `left: 4px` reproduces Figma's +3px centre offset.
+   --frame-h is the section's height in Figma; the frame keeps that height so
+   every offset inside it stays exact. */
 .section-container {
   position: relative;
   width: 967px;
   max-width: 100%;
+  min-height: var(--frame-h, 0);
   margin: 0 auto;
   left: calc(4px + var(--shift, 0px));
+}
+
+/* Every section after the hero is at least one full screen tall, with its
+   content centred. Choosing a section in the sidebar therefore shows only
+   that section, with no part of its neighbours peeking in. */
+.projects-section,
+.stacks-section,
+.experience-section,
+.certifications-section,
+.contacts-section {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }
 
 /* Headings are placed at the exact distance from the section top used in Figma */
@@ -156,6 +174,8 @@ a {
   position: relative;
   width: 1114px;
   height: 779px;
+  height: max(779px, 100vh);
+  height: max(779px, 100svh);
   margin-left: max(13px, calc(50% - 604.5px + 13px));
 }
 
@@ -246,12 +266,11 @@ a {
 }
 
 /* =============================================
-   PROJECTS (Figma: 967 x 691, starts 73px below the hero)
+   PROJECTS (Figma frame: 967 x 691, centred in a full-screen section)
    Heading text at y9, first project row at y150, rows are 136px tall.
    ============================================= */
 .projects-section {
-  margin-top: 73px;
-  min-height: 691px;
+  --frame-h: 691px;
   --heading-top: 9px;
   --shift: 0px; /* Figma exact: 0px */
 }
@@ -353,12 +372,11 @@ a {
 }
 
 /* =============================================
-   STACKS (Figma: 967 x 242, starts 258px below Projects)
+   STACKS (Figma frame: 967 x 242, centred in a full-screen section)
    Heading text at y51. Badge rows at y119 and y179, 67px right of the heading.
    ============================================= */
 .stacks-section {
-  margin-top: 258px;
-  min-height: 242px;
+  --frame-h: 242px;
   --heading-top: 51px;
   --shift: 0px; /* Figma exact: -18px */
 }
@@ -401,12 +419,11 @@ a {
 }
 
 /* =============================================
-   EXPERIENCE (Figma: 967 x 742, starts 210px below Stacks)
+   EXPERIENCE (Figma frame: 967 x 742, centred in a full-screen section)
    Heading text at y119. Cards at y184.5, 10px apart, 51px right of the heading.
    ============================================= */
 .experience-section {
-  margin-top: 210px;
-  min-height: 742px;
+  --frame-h: 742px;
   --heading-top: 119px;
   --shift: 0px; /* Figma exact: 11px */
 }
@@ -469,12 +486,11 @@ a {
 }
 
 /* =============================================
-   CERTIFICATIONS (Figma: 967 x 388, starts 201px below Experience)
+   CERTIFICATIONS (Figma frame: 967 x 388, centred in a full-screen section)
    Heading text at y61. Cards at y153, spread across 813px.
    ============================================= */
 .certifications-section {
-  margin-top: 201px;
-  min-height: 388px;
+  --frame-h: 388px;
   --heading-top: 61px;
   --shift: 0px; /* Figma exact: 25px */
 }
@@ -500,12 +516,11 @@ a {
 }
 
 /* =============================================
-   CONTACTS (Figma: starts 150px below Certifications, 483 tall)
+   CONTACTS (Figma frame: 967 x 483, centred in a full-screen section)
    Heading text at y61. Rows at y144, 65px tall, 10px apart.
    ============================================= */
 .contacts-section {
-  margin-top: 150px;
-  min-height: 483px;
+  --frame-h: 483px;
   --heading-top: 61px;
   --shift: 0px; /* Figma exact: -48px */
 }
@@ -556,7 +571,8 @@ a {
     align-content: start;
     width: 100%;
     height: auto;
-    min-height: 779px;
+    min-height: 100vh;
+    min-height: 100svh;
     margin-left: 0;
     padding: 151px 40px 80px;
   }
@@ -613,8 +629,7 @@ a {
   .experience-section,
   .certifications-section,
   .contacts-section {
-    margin-top: 80px;
-    min-height: 0;
+    padding: 64px 0;
   }
 
   .section-container,
@@ -626,6 +641,7 @@ a {
     left: 0;
     width: 100%;
     max-width: 967px;
+    min-height: 0;
     padding: 0 40px;
   }
 
@@ -698,10 +714,6 @@ a {
     width: auto;
     margin-top: 24px;
   }
-
-  .contacts-section {
-    padding-bottom: 80px;
-  }
 }
 
 /* =============================================
@@ -709,8 +721,11 @@ a {
    The sidebar becomes a scrollable top bar.
    ============================================= */
 @media (max-width: 800px) {
+  /* Height of the fixed top bar. Sections stop just below it, and each one is
+     exactly the rest of the screen tall. */
   html {
-    scroll-padding-top: 96px;
+    --bar-h: 82px;
+    scroll-padding-top: var(--bar-h);
   }
 
   .sidebar {
@@ -749,13 +764,23 @@ a {
 
   .main-content {
     margin-left: 0;
-    padding-top: 88px;
+    padding-top: var(--bar-h);
   }
 
   .hero-section {
     grid-template-columns: 1fr;
     padding: 72px 24px 64px;
-    min-height: 0;
+    min-height: calc(100vh - var(--bar-h));
+    min-height: calc(100svh - var(--bar-h));
+  }
+
+  .projects-section,
+  .stacks-section,
+  .experience-section,
+  .certifications-section,
+  .contacts-section {
+    min-height: calc(100vh - var(--bar-h));
+    min-height: calc(100svh - var(--bar-h));
   }
 
   .hero-bg {
@@ -799,7 +824,7 @@ a {
   .experience-section,
   .certifications-section,
   .contacts-section {
-    margin-top: 56px;
+    padding: 48px 0;
   }
 
   .section-title {
