@@ -1,6 +1,16 @@
 /* =============================================
    PORTFOLIO — Craig Nigel De Leon
-   100% Figma Dark Mode Precision
+   Figma "Main Page Dark mode" (node 23:177, 1440 x 4217)
+
+   Desktop (>= 1341px wide) follows the Figma measurements exactly.
+   Tablet and mobile adaptations are at the bottom of this file.
+
+   Layout notes
+   - Section frames are 967px wide and share ONE left edge, so every
+     section heading lines up. Inside each section, every other element
+     keeps its Figma distance from the heading.
+   - To reproduce Figma's hand-placed heading offsets instead, set the
+     --shift value in each section (values are noted next to it).
    ============================================= */
 
 /* --- RESET & BASE --- */
@@ -30,6 +40,7 @@ a {
 
 /* =============================================
    SIDEBAR (Figma: width 232px, border-right #374151)
+   Brand text at x18/y32, nav items start at x16/y95.
    ============================================= */
 .sidebar {
   position: fixed;
@@ -39,22 +50,24 @@ a {
   height: 100vh;
   background-color: #0e110d;
   border-right: 1px solid #374151;
-  display: flex;
-  flex-direction: column;
-  padding: 32px 16px;
-  gap: 32px;
   z-index: 100;
 }
 
 .brand {
+  position: absolute;
+  top: 32px;
+  left: 18px;
+  right: 16px;
   font-size: 16px;
   font-weight: 400;
   color: #e5dd7d;
-  padding: 0 10px;
-  letter-spacing: 0.02em;
 }
 
 .navigation {
+  position: absolute;
+  top: 95px;
+  left: 16px;
+  width: 200px;
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -64,7 +77,7 @@ a {
 .nav-item {
   display: flex;
   align-items: center;
-  padding: 12px 14px;
+  padding: 12px;
   border-radius: 8px;
   font-size: 14px;
   font-weight: 400;
@@ -92,6 +105,8 @@ a {
 
 /* =============================================
    MAIN CONTENT
+   `overflow: clip` crops the aurora background at the edges of the
+   content area, the same way the Figma frame crops it.
    ============================================= */
 .main-content {
   margin-left: 232px;
@@ -100,6 +115,7 @@ a {
   background-color: #0e110d;
   display: flex;
   flex-direction: column;
+  overflow: clip;
 }
 
 .section {
@@ -108,75 +124,88 @@ a {
   position: relative;
 }
 
+/* One shared 967px frame. `left: 4px` reproduces Figma's +3px centre offset. */
 .section-container {
-  max-width: 967px;
-  width: 100%;
+  position: relative;
+  width: 967px;
+  max-width: 100%;
   margin: 0 auto;
-  padding: 0 20px;
+  left: calc(4px + var(--shift, 0px));
 }
 
+/* Headings are placed at the exact distance from the section top used in Figma */
 .section-title {
+  position: absolute;
+  top: var(--heading-top, 0);
+  left: 0;
   font-size: 32px;
   font-weight: 400;
   color: #e5dd7d;
-  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+/* Items beyond the first batch stay hidden until "View all" is clicked */
+.section:not(.is-expanded) .is-extra {
+  display: none;
 }
 
 /* =============================================
-   HOME / HERO SECTION (Compact Figma Architecture)
+   HOME / HERO (Figma: 1114 x 779, left edge 13px from the sidebar)
    ============================================= */
 .hero-section {
   position: relative;
   width: 1114px;
-  max-width: 100%;
   height: 779px;
-  margin: 0 auto;
-  overflow: hidden;
+  margin-left: max(13px, calc(50% - 604.5px + 13px));
 }
 
-/* Wavy aurora vector from Figma (placed behind name) */
+/* Wavy aurora. Figma's frame is 1433 x 839 but the exported art is
+   1633 x 1039, so it overhangs the frame by 100px on every side. */
 .hero-bg {
   position: absolute;
-  left: -77px;
-  top: -245px;
-  width: 1433px;
-  height: 839px;
+  left: -177.21px;
+  top: -345px;
+  width: 1633.34px;
+  height: 1039px;
   pointer-events: none;
   z-index: 1;
 }
 
 .hero-bg img {
-  width: 100%;
-  height: auto;
   display: block;
+  width: 1633.34px;
+  height: 1039px;
+  max-width: none;
 }
 
-/* User picture frame */
+/* Picture frame: 446 x 544 at (-46, 151) */
 .user-picture {
   position: absolute;
-  left: 20px;
-  top: 380px;
-  transform: translateY(-50%);
-  width: 400px;
-  height: 400px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  left: -46px;
+  top: 151px;
+  width: 446px;
+  height: 544px;
+  overflow: hidden;
   z-index: 2;
 }
 
 .insert-picture-text {
+  position: absolute;
+  left: 145px;
+  top: 255px;
   font-size: 24px;
   font-weight: 700;
   color: #e5dd7d;
   letter-spacing: 1.2px;
+  white-space: nowrap;
 }
 
-/* Hero Title - precisely placed over the yellow aurora */
+/* Hero title: right edge 263px from the frame edge, 10px padding */
 .hero-name-container {
   position: absolute;
-  left: 492px;
+  right: 263px;
   top: 161px;
+  padding: 10px;
   z-index: 2;
 }
 
@@ -186,27 +215,30 @@ a {
   font-weight: 400;
   color: #0d1110;
   letter-spacing: 3.2px;
-  line-height: 1.05;
+  line-height: normal;
   text-shadow: 0px 4px 4px #0e110d;
   white-space: nowrap;
 }
 
-/* Hero About text */
+/* About text: 551 x 260 box at (498, 404), text centred in it (y ~534) */
 .hero-about-container {
   position: absolute;
   left: 498px;
   top: 404px;
   width: 551px;
+  height: 260px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   z-index: 2;
 }
 
 .hero-bio {
-  font-family: 'Atkinson Hyperlegible Mono', monospace;
+  width: 546px;
   font-size: 16px;
   font-weight: 400;
+  line-height: normal;
   color: #e5dd7d;
-  line-height: 1.6;
-  letter-spacing: 0.5px;
 }
 
 .hero-bio strong {
@@ -214,42 +246,42 @@ a {
 }
 
 /* =============================================
-   PROJECTS SECTION (Figma: 967px x 691px)
+   PROJECTS (Figma: 967 x 691, starts 73px below the hero)
+   Heading text at y9, first project row at y150, rows are 136px tall.
    ============================================= */
 .projects-section {
-  padding: 40px 0 60px;
+  margin-top: 73px;
   min-height: 691px;
+  --heading-top: 9px;
+  --shift: 0px; /* Figma exact: 0px */
 }
 
-.projects-section .section-title {
-  margin-bottom: 24px;
+.projects-section .section-container {
+  padding-top: 150px;
 }
 
 .projects-list {
-  display: flex;
-  flex-direction: column;
+  padding: 0 13px;
 }
 
 .project-item {
   position: relative;
-  height: 136px;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-start;
-  padding-top: 10px;
+  min-height: 136px;
+  padding: 83px 0 20px;
 }
 
+/* The wrappers only group markup; their children position against .project-item */
 .project-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  width: 100%;
+  display: contents;
 }
 
 .project-title-group {
+  position: absolute;
+  left: 0;
+  top: 10px;
   display: flex;
   align-items: baseline;
-  gap: 10px;
+  gap: 14px;
 }
 
 .project-name {
@@ -265,34 +297,45 @@ a {
 }
 
 .project-date {
+  position: absolute;
+  right: 17px;
+  top: 9px;
   font-size: 24px;
   font-weight: 400;
   color: #e5dd7d;
 }
 
 .project-description {
+  padding-left: 23px;
   font-size: 15px;
   font-weight: 400;
   color: #e5dd7d;
-  margin-top: 36px;
-  padding-left: 23px;
 }
 
 .project-divider {
   position: absolute;
   bottom: 0;
-  left: 0;
-  width: 100%;
+  left: 13px;
+  right: 0;
+  height: 1px;
+  overflow: hidden;
 }
 
 .project-divider img {
-  width: 100%;
   display: block;
+  width: 1030px;
+  max-width: none;
+  height: 1px;
 }
 
 .view-all-wrapper {
   text-align: right;
-  margin-top: 24px;
+}
+
+.projects-section .view-all-wrapper {
+  margin-top: 49px;
+  padding-left: 825px;
+  text-align: left;
 }
 
 .view-all-link {
@@ -300,7 +343,7 @@ a {
   font-weight: 400;
   color: #e5dd7d;
   text-decoration: underline;
-  text-underline-offset: 3px;
+  text-underline-position: from-font;
   cursor: pointer;
   transition: opacity 0.2s ease;
 }
@@ -310,27 +353,29 @@ a {
 }
 
 /* =============================================
-   STACKS SECTION (Figma: 967px x 242px)
+   STACKS (Figma: 967 x 242, starts 258px below Projects)
+   Heading text at y51. Badge rows at y119 and y179, 67px right of the heading.
    ============================================= */
 .stacks-section {
-  padding: 40px 0;
+  margin-top: 258px;
   min-height: 242px;
+  --heading-top: 51px;
+  --shift: 0px; /* Figma exact: -18px */
 }
 
-.stacks-section .section-title {
-  margin-bottom: 24px;
+.stacks-section .section-container {
+  padding-top: 107px;
 }
 
-.stacks-badges-box {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
+.stacks-content {
+  margin-left: 67px;
 }
 
 .stacks-row {
   display: flex;
-  gap: 17px;
   align-items: center;
+  gap: 17px;
+  height: 60px;
 }
 
 .stack-badge {
@@ -341,33 +386,39 @@ a {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 15px;
+  font-size: 13px;
   font-weight: 400;
   color: #e5dd7d;
+  white-space: nowrap;
   flex-shrink: 0;
 }
 
+/* "View all" sits 6px after the last badge in Figma (row gap 17 - 11) */
 .stacks-view-all {
+  margin-left: -11px;
   font-weight: 700;
-  margin-left: 12px;
+  white-space: nowrap;
 }
 
 /* =============================================
-   EXPERIENCE SECTION (Figma: 967px x 742px)
+   EXPERIENCE (Figma: 967 x 742, starts 210px below Stacks)
+   Heading text at y119. Cards at y184.5, 10px apart, 51px right of the heading.
    ============================================= */
 .experience-section {
-  padding: 40px 0;
+  margin-top: 210px;
   min-height: 742px;
+  --heading-top: 119px;
+  --shift: 0px; /* Figma exact: 11px */
 }
 
-.experience-section .section-title {
-  margin-bottom: 28px;
+.experience-section .section-container {
+  padding-top: 184.5px;
 }
 
 .experience-cards {
   display: flex;
-  gap: 18px;
-  justify-content: space-between;
+  gap: 10px;
+  margin-left: 51px;
 }
 
 .experience-card {
@@ -379,24 +430,37 @@ a {
   display: flex;
   flex-direction: column;
   flex-shrink: 0;
-  padding: 16px 12px;
+  overflow: hidden;
+}
+
+.exp-header {
+  height: 49px;
+  flex-shrink: 0;
 }
 
 .exp-title {
+  padding: 1px 0 0 9px;
   font-size: 40px;
   font-weight: 700;
   color: #e5dd7d;
 }
 
+.exp-body {
+  flex: 1;
+  margin-top: 23px;
+}
+
 .exp-description {
+  padding: 14px 0 0 44px;
   font-size: 20px;
   font-weight: 700;
   color: #e5dd7d;
-  margin-top: 24px;
 }
 
 .exp-view-all {
-  margin-top: 28px;
+  width: 953px;
+  margin-top: 59.5px;
+  text-align: right;
 }
 
 .exp-view-all .view-all-link {
@@ -405,21 +469,25 @@ a {
 }
 
 /* =============================================
-   CERTIFICATIONS SECTION (Figma: 967px x 388px)
+   CERTIFICATIONS (Figma: 967 x 388, starts 201px below Experience)
+   Heading text at y61. Cards at y153, spread across 813px.
    ============================================= */
 .certifications-section {
-  padding: 40px 0;
+  margin-top: 201px;
   min-height: 388px;
+  --heading-top: 61px;
+  --shift: 0px; /* Figma exact: 25px */
 }
 
-.certifications-section .section-title {
-  margin-bottom: 30px;
+.certifications-section .section-container {
+  padding-top: 153px;
 }
 
 .cert-cards {
   display: flex;
-  gap: 24px;
   justify-content: space-between;
+  width: 813px;
+  margin-left: 49px;
 }
 
 .cert-card {
@@ -432,38 +500,352 @@ a {
 }
 
 /* =============================================
-   CONTACTS SECTION (Figma: 1113px x 483px)
+   CONTACTS (Figma: starts 150px below Certifications, 483 tall)
+   Heading text at y61. Rows at y144, 65px tall, 10px apart.
    ============================================= */
 .contacts-section {
-  padding: 40px 0 80px;
+  margin-top: 150px;
   min-height: 483px;
+  --heading-top: 61px;
+  --shift: 0px; /* Figma exact: -48px */
 }
 
-.contacts-section .section-title {
-  margin-bottom: 24px;
+.contacts-section .section-container {
+  padding-top: 144px;
 }
 
 .contacts-list {
   display: flex;
   flex-direction: column;
   gap: 10px;
+  margin-left: 34px;
 }
 
 .contact-item {
   height: 65px;
-  display: flex;
-  align-items: center;
+  padding-top: 11px;
 }
 
 .contact-item a {
+  display: inline-block;
   font-size: 40px;
   font-weight: 400;
   color: #e5dd7d;
-  letter-spacing: 0.02em;
   transition: opacity 0.2s ease;
 }
 
 .contact-item a:hover {
   opacity: 0.65;
   text-decoration: underline;
+}
+
+/* =============================================
+   TABLET + SMALL LAPTOP (below 1341px)
+   The fixed Figma frame no longer fits, so sections become fluid.
+   ============================================= */
+@media (max-width: 1340px) {
+  .section {
+    scroll-margin-top: 0;
+  }
+
+  /* Hero: picture on the left, name and bio on the right */
+  .hero-section {
+    display: grid;
+    grid-template-columns: 38% 1fr;
+    column-gap: 32px;
+    align-content: start;
+    width: 100%;
+    height: auto;
+    min-height: 779px;
+    margin-left: 0;
+    padding: 151px 40px 80px;
+  }
+
+  .hero-bg {
+    left: calc(0.38 * 100% + 41.6px - 688px);
+  }
+
+  .user-picture {
+    position: relative;
+    left: auto;
+    top: auto;
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    width: 100%;
+    height: 420px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .insert-picture-text {
+    position: static;
+  }
+
+  .hero-name-container {
+    position: relative;
+    right: auto;
+    top: auto;
+    padding: 0;
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .hero-about-container {
+    position: relative;
+    left: auto;
+    top: auto;
+    width: auto;
+    height: auto;
+    grid-column: 2;
+    grid-row: 2;
+    margin-top: 150px;
+    justify-content: flex-start;
+  }
+
+  .hero-bio {
+    width: 100%;
+  }
+
+  /* Sections: normal flow, headings above content */
+  .projects-section,
+  .stacks-section,
+  .experience-section,
+  .certifications-section,
+  .contacts-section {
+    margin-top: 80px;
+    min-height: 0;
+  }
+
+  .section-container,
+  .projects-section .section-container,
+  .stacks-section .section-container,
+  .experience-section .section-container,
+  .certifications-section .section-container,
+  .contacts-section .section-container {
+    left: 0;
+    width: 100%;
+    max-width: 967px;
+    padding: 0 40px;
+  }
+
+  .section-title {
+    position: static;
+    margin-bottom: 28px;
+  }
+
+  .projects-list {
+    padding: 0;
+  }
+
+  .project-item {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    min-height: 0;
+    padding: 16px 0 28px;
+  }
+
+  .project-title-group,
+  .project-date {
+    position: static;
+  }
+
+  .project-description {
+    flex-basis: 100%;
+    margin-top: 14px;
+    padding-left: 0;
+  }
+
+  .project-divider {
+    left: 0;
+  }
+
+  .projects-section .view-all-wrapper {
+    margin-top: 24px;
+    padding-left: 0;
+    text-align: right;
+  }
+
+  .stacks-content,
+  .experience-cards,
+  .cert-cards,
+  .contacts-list {
+    margin-left: 0;
+    width: auto;
+  }
+
+  .stacks-row {
+    flex-wrap: wrap;
+    height: auto;
+    row-gap: 12px;
+    margin-bottom: 12px;
+  }
+
+  .experience-cards,
+  .cert-cards {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 16px;
+  }
+
+  .experience-card {
+    height: 360px;
+  }
+
+  .exp-view-all {
+    width: auto;
+    margin-top: 24px;
+  }
+
+  .contacts-section {
+    padding-bottom: 80px;
+  }
+}
+
+/* =============================================
+   MOBILE (800px and below)
+   The sidebar becomes a scrollable top bar.
+   ============================================= */
+@media (max-width: 800px) {
+  html {
+    scroll-padding-top: 96px;
+  }
+
+  .sidebar {
+    width: 100%;
+    height: auto;
+    padding: 12px 16px 8px;
+    border-right: 0;
+    border-bottom: 1px solid #374151;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .brand,
+  .navigation {
+    position: static;
+    width: auto;
+  }
+
+  .navigation {
+    flex-direction: row;
+    gap: 4px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .navigation::-webkit-scrollbar {
+    display: none;
+  }
+
+  .nav-item {
+    flex-shrink: 0;
+    padding: 8px 10px;
+    white-space: nowrap;
+  }
+
+  .main-content {
+    margin-left: 0;
+    padding-top: 88px;
+  }
+
+  .hero-section {
+    grid-template-columns: 1fr;
+    padding: 72px 24px 64px;
+    min-height: 0;
+  }
+
+  .hero-bg {
+    left: calc(24px - 688px);
+  }
+
+  .user-picture {
+    grid-column: 1;
+    grid-row: 3;
+    height: 220px;
+    margin-top: 40px;
+  }
+
+  .hero-name-container {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .hero-name {
+    font-size: 44px;
+    letter-spacing: 2px;
+  }
+
+  .hero-about-container {
+    grid-column: 1;
+    grid-row: 2;
+    margin-top: 130px;
+  }
+
+  .section-container,
+  .projects-section .section-container,
+  .stacks-section .section-container,
+  .experience-section .section-container,
+  .certifications-section .section-container,
+  .contacts-section .section-container {
+    padding: 0 24px;
+  }
+
+  .projects-section,
+  .stacks-section,
+  .experience-section,
+  .certifications-section,
+  .contacts-section {
+    margin-top: 56px;
+  }
+
+  .section-title {
+    font-size: 28px;
+  }
+
+  .project-name {
+    font-size: 20px;
+  }
+
+  .project-role {
+    font-size: 16px;
+  }
+
+  .project-date {
+    font-size: 18px;
+  }
+
+  .stack-badge {
+    width: 84px;
+  }
+
+  .experience-card {
+    width: 100%;
+    height: 240px;
+  }
+
+  .exp-title {
+    font-size: 32px;
+  }
+
+  .exp-description {
+    padding-left: 24px;
+    font-size: 18px;
+  }
+
+  .cert-card {
+    width: calc(50% - 8px);
+  }
+
+  .contact-item {
+    height: 52px;
+    padding-top: 6px;
+  }
+
+  .contact-item a {
+    font-size: 28px;
+  }
 }
