@@ -53,151 +53,56 @@
       </div>
     </section>
 
-    <!-- PROJECTS SECTION (Figma: 967px x 691px) -->
+    <!-- The sections below are filled in by js/main.js from data/content.js -->
+
+    <!-- PROJECTS SECTION: the list scrolls vertically -->
     <section id="projects" class="section projects-section">
       <div class="section-container">
         <h2 class="section-title">Projects</h2>
-        <!-- TIP: add class="is-extra" to any project, badge, card or certification
-             you want hidden until that section's "View all" link is clicked. -->
-        <div class="projects-list">
-
-          <div class="project-item">
-            <div class="project-header">
-              <div class="project-title-group">
-                <span class="project-name">Title</span>
-                <span class="project-role">-position</span>
-              </div>
-              <span class="project-date">Date</span>
-            </div>
-            <p class="project-description">Description</p>
-            <div class="project-divider">
-              <img src="assets/icons/divider.svg" alt="" aria-hidden="true" />
-            </div>
-          </div>
-
-          <div class="project-item">
-            <div class="project-header">
-              <div class="project-title-group">
-                <span class="project-name">Title</span>
-                <span class="project-role">-position</span>
-              </div>
-              <span class="project-date">Date</span>
-            </div>
-            <p class="project-description">Description</p>
-            <div class="project-divider">
-              <img src="assets/icons/divider.svg" alt="" aria-hidden="true" />
-            </div>
-          </div>
-
-          <div class="project-item">
-            <div class="project-header">
-              <div class="project-title-group">
-                <span class="project-name">Title</span>
-                <span class="project-role">-position</span>
-              </div>
-              <span class="project-date">Date</span>
-            </div>
-            <p class="project-description">Description</p>
-            <div class="project-divider">
-              <img src="assets/icons/divider.svg" alt="" aria-hidden="true" />
-            </div>
-          </div>
-
-          <div class="view-all-wrapper">
-            <a href="#" class="view-all-link">View all</a>
-          </div>
-        </div>
+        <div class="projects-list" id="projects-list" tabindex="0" aria-label="Projects, scroll to see more"></div>
       </div>
     </section>
 
-    <!-- STACKS SECTION (Figma: 967px x 242px) -->
+    <!-- STACKS SECTION: "View all" expands the section downward -->
     <section id="stacks" class="section stacks-section">
       <div class="section-container">
         <h2 class="section-title">Stacks</h2>
         <div class="stacks-content">
-          <div class="stacks-badges-box">
-            <div class="stacks-row">
-              <span class="stack-badge">JavaScript</span>
-              <span class="stack-badge"></span>
-              <span class="stack-badge"></span>
-              <span class="stack-badge"></span>
-              <span class="stack-badge"></span>
-              <span class="stack-badge"></span>
-              <span class="stack-badge"></span>
-            </div>
-            <div class="stacks-row">
-              <span class="stack-badge"></span>
-              <span class="stack-badge"></span>
-              <span class="stack-badge"></span>
-              <span class="stack-badge"></span>
-              <span class="stack-badge"></span>
-              <span class="stack-badge"></span>
-              <span class="stack-badge"></span>
-              <a href="#" class="view-all-link stacks-view-all">View all</a>
-            </div>
-          </div>
+          <div class="stacks-badges" id="stacks-badges"></div>
+          <a href="#" class="view-all-link stacks-view-all" id="stacks-view-all" hidden>View all</a>
         </div>
       </div>
     </section>
 
-    <!-- EXPERIENCE SECTION (Figma: 967px x 742px) -->
+    <!-- EXPERIENCE SECTION: cards slide horizontally -->
     <section id="experience" class="section experience-section">
       <div class="section-container">
         <h2 class="section-title">Experience</h2>
         <div class="experience-content">
-          <div class="experience-cards">
-            <div class="experience-card">
-              <div class="exp-header"><h3 class="exp-title">Title</h3></div>
-              <div class="exp-body"><p class="exp-description">Description</p></div>
-            </div>
-            <div class="experience-card">
-              <div class="exp-header"><h3 class="exp-title">Title</h3></div>
-              <div class="exp-body"><p class="exp-description">Description</p></div>
-            </div>
-            <div class="experience-card">
-              <div class="exp-header"><h3 class="exp-title">Title</h3></div>
-              <div class="exp-body"><p class="exp-description">Description</p></div>
-            </div>
-            <div class="experience-card">
-              <div class="exp-header"><h3 class="exp-title">Title</h3></div>
-              <div class="exp-body"><p class="exp-description">Description</p></div>
-            </div>
-          </div>
-          <div class="view-all-wrapper exp-view-all">
-            <a href="#" class="view-all-link">View all</a>
-          </div>
+          <div class="experience-cards" id="experience-cards" tabindex="0" aria-label="Experience, scroll sideways to see more"></div>
         </div>
       </div>
     </section>
 
-    <!-- CERTIFICATIONS SECTION (Figma: 967px x 388px) -->
+    <!-- CERTIFICATIONS SECTION -->
     <section id="certifications" class="section certifications-section">
       <div class="section-container">
         <h2 class="section-title">Certifications</h2>
-        <div class="cert-cards">
-          <div class="cert-card"></div>
-          <div class="cert-card"></div>
-          <div class="cert-card"></div>
-          <div class="cert-card"></div>
-        </div>
+        <div class="cert-cards" id="cert-cards"></div>
       </div>
     </section>
 
-    <!-- CONTACTS SECTION (Figma: 1113px x 483px) -->
+    <!-- CONTACTS SECTION -->
     <section id="contacts" class="section contacts-section">
       <div class="section-container">
         <h2 class="section-title">Contacts</h2>
-        <div class="contacts-list">
-          <div class="contact-item"><a href="mailto:craignigeldeleon20@gmail.com">Gmail</a></div>
-          <div class="contact-item"><a href="tel:+63">Phone Number</a></div>
-          <div class="contact-item"><a href="https://linkedin.com/in/" target="_blank" rel="noopener">LinkedIn</a></div>
-          <div class="contact-item"><a href="https://github.com/NigelDeLeon20" target="_blank" rel="noopener">GitHub</a></div>
-        </div>
+        <div class="contacts-list" id="contacts-list"></div>
       </div>
     </section>
 
   </main>
 
+  <script src="data/content.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>
