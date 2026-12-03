@@ -94,11 +94,16 @@ function renderExperience() {
   if (!track) return;
   (DATA.experience || []).forEach(x => {
     const card = el('article', 'experience-card');
-    const header = el('div', 'exp-header');
-    header.append(el('h3', 'exp-title', x.title || ''));
-    const body = el('div', 'exp-body');
-    body.append(el('p', 'exp-description', x.description || ''));
-    card.append(header, body);
+    const scroll = el('div', 'exp-scroll');
+    scroll.append(el('h3', 'exp-title', x.title || ''));
+    if (x.org) scroll.append(el('p', 'exp-org', x.org));
+    const bullets = x.bullets || (x.description ? [x.description] : []);
+    if (bullets.length) {
+      const ul = el('ul', 'exp-description');
+      bullets.forEach(b => ul.append(el('li', '', b)));
+      scroll.append(ul);
+    }
+    card.append(scroll);
     if (x.date) card.append(el('p', 'exp-date', x.date));
     track.append(card);
   });

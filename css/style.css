@@ -500,38 +500,47 @@ a {
   overflow: hidden;
 }
 
-.exp-header {
-  height: 49px;
-  flex-shrink: 0;
-}
-
-.exp-title {
-  padding: 10px 8px 0 14px;
-  font-size: 24px;
-  font-weight: 700;
-  line-height: 1.3;
-  color: #e5dd7d;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-/* Long descriptions scroll inside the card so the card never changes size */
-.exp-body {
+/* Title, organisation and bullets scroll together inside the card, so the
+   card keeps its Figma size however long the text is. */
+.exp-scroll {
   flex: 1;
   min-height: 0;
-  margin-top: 23px;
+  padding: 10px 10px 24px 14px;
   overflow-y: auto;
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 22px), transparent);
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 22px), transparent);
   scrollbar-width: thin;
   scrollbar-color: #374151 transparent;
 }
 
+.exp-title {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: #e5dd7d;
+  overflow-wrap: anywhere;
+}
+
+.exp-org {
+  margin-top: 8px;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.4;
+  color: #e5dd7d;
+  opacity: 0.85;
+}
+
 .exp-description {
-  padding: 14px 10px 14px 8px;
+  margin-top: 14px;
+  padding-left: 14px;
   font-size: 12px;
   font-weight: 700;
   line-height: 1.45;
   color: #e5dd7d;
+}
+
+.exp-description li + li {
+  margin-top: 8px;
 }
 
 .exp-date {
@@ -985,6 +994,11 @@ a.cert-card:hover {
     height: 340px;
   }
 
+  .exp-title {
+    font-size: 20px;
+  }
+
+  .exp-org,
   .exp-description {
     font-size: 14px;
   }
